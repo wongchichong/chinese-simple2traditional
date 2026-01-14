@@ -3,7 +3,7 @@ import { execSync } from 'child_process'
 import * as path from 'path'
 import * as fs from 'fs'
 
-const cliPath = path.resolve(__dirname, '../dist/cli/index.js')
+const cliPath = path.resolve(__dirname, '../dist/bin/cli.js')
 const testFilePath = path.resolve(__dirname, '../test/language-test.txt')
 
 describe('CLI Language Options', () => {
