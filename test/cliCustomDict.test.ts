@@ -21,7 +21,7 @@ describe('CLI custom dictionary functionality', () => {
             // This should convert 龙->龍 and 马->馬
             // Note: -T implies -t (simplify to traditional)
             const result = await execAsync(
-                `node dist/cli/index.js "${testFile}" -T "龙龍 马馬" --dry-run --list`,
+                `node dist/bin/cli.js "${testFile}" -T "龙龍 马馬" --dry-run --list`,
                 {
                     cwd: process.cwd(),
                     env: { ...process.env, NODE_ENV: 'test' }
@@ -55,7 +55,7 @@ describe('CLI custom dictionary functionality', () => {
             // This should convert 龍->龙 and 马->马
             // Note: -S implies -s (traditional to simplify)
             const result = await execAsync(
-                `node dist/cli/index.js "${testFile}" -S "龍龙 馬马" --dry-run --list`,
+                `node dist/bin/cli.js "${testFile}" -S "龍龙 馬马" --dry-run --list`,
                 {
                     cwd: process.cwd(),
                     env: { ...process.env, NODE_ENV: 'test' }
@@ -79,7 +79,7 @@ describe('CLI custom dictionary functionality', () => {
         try {
             // Test inline text conversion with -T option
             const result = await execAsync(
-                `node dist/cli/index.js -i "龙马测试" -T "龙龍 马馬"`,
+                `node dist/bin/cli.js -i "龙马测试" -T "龙龍 马馬"`,
                 {
                     cwd: process.cwd(),
                     env: { ...process.env, NODE_ENV: 'test' }
@@ -100,7 +100,7 @@ describe('CLI custom dictionary functionality', () => {
         try {
             // Test inline text conversion with -S option
             const result = await execAsync(
-                `node dist/cli/index.js -i "龍马测试" -S "龍龙 馬马"`,
+                `node dist/bin/cli.js -i "龍马测试" -S "龍龙 馬马"`,
                 {
                     cwd: process.cwd(),
                     env: { ...process.env, NODE_ENV: 'test' }
@@ -123,7 +123,7 @@ describe('CLI custom dictionary functionality', () => {
             // Test with text that contains characters both in and not in the dictionary
             // Dictionary only has 龍->龙 and 馬->马, but text also contains "测试" which should remain unchanged
             const result = await execAsync(
-                `node dist/cli/index.js -i "龍马测试" -S "龍龙 馬马"`,
+                `node dist/bin/cli.js -i "龍马测试" -S "龍龙 馬马"`,
                 {
                     cwd: process.cwd(),
                     env: { ...process.env, NODE_ENV: 'test' }

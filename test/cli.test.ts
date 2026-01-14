@@ -49,7 +49,7 @@ describe('CLI functionality', () => {
 
     try {
       // Run the CLI with glob pattern to convert test files to traditional
-      const result = await execAsync(`node dist/cli/index.js "${testDir}/unique-cli-*.txt" --to-traditional --dry-run --list`, {
+      const result = await execAsync(`node dist/bin/cli.js "${testDir}/unique-cli-*.txt" --to-traditional --dry-run --list`, {
         cwd: process.cwd(),
         env: { ...process.env, NODE_ENV: 'test' }
       })
@@ -80,7 +80,7 @@ describe('CLI functionality', () => {
 
     try {
       // Run the CLI with glob pattern and exclusion
-      const result = await execAsync(`node dist/cli/index.js "${testDir}/cli-*-test.txt" --to-simplify -x "**/*exclude*" --dry-run --list`, {
+      const result = await execAsync(`node dist/bin/cli.js "${testDir}/cli-*-test.txt" --to-simplify -x "**/*exclude*" --dry-run --list`, {
         cwd: process.cwd(),
         env: { ...process.env, NODE_ENV: 'test' }
       })
